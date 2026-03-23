@@ -1,0 +1,496 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Mulish:wght@300;400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --black:#111111;
+    --white:#FFFFFF;
+    --offwhite:#F8F7F5;
+    --gray:#6B6B6B;
+    --lightgray:#E8E8E8;
+    --coral:#FF6B6B;
+    --peach:#FFB347;
+    --sage:#A8D8A8;
+    /* tile accent colors — used ONLY inside product image tiles like Gelato */
+    --tile-blue:#B8D8E8;
+    --tile-amber:#F5C842;
+    --tile-pink:#F2C4CE;
+    --tile-lilac:#DDD0F0;
+    --tile-sand:#F0E6D3;
+    --tile-mint:#C8E8D8;
+  }
+  body{font-family:'Mulish',sans-serif;background:var(--white);color:var(--black);font-size:14px;}
+
+  /* ANN */
+  .ann{background:var(--black);color:rgba(255,255,255,.85);font-size:12px;text-align:center;padding:10px 16px;letter-spacing:.01em;}
+  .ann a{color:#fff;font-weight:600;text-decoration:underline;margin-left:4px;}
+
+  /* NAV */
+  nav{background:var(--white);border-bottom:1px solid var(--lightgray);padding:0 40px;height:64px;display:flex;align-items:center;gap:32px;}
+  .logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:var(--black);letter-spacing:-1px;flex:1;}
+  .logo em{font-style:normal;color:var(--coral);}
+  .nav-links{display:flex;gap:24px;}
+  .nav-links a{font-size:13px;color:var(--black);text-decoration:none;font-weight:500;}
+  .nav-links a:hover{color:var(--coral);}
+  .nav-btns{display:flex;gap:10px;align-items:center;}
+  .btn-outline-nav{background:transparent;color:var(--black);font-size:13px;font-weight:600;padding:9px 20px;border-radius:100px;border:1.5px solid var(--black);cursor:pointer;font-family:'Mulish',sans-serif;}
+  .btn-fill-nav{background:var(--black);color:#fff;font-size:13px;font-weight:600;padding:9px 20px;border-radius:100px;border:none;cursor:pointer;font-family:'Mulish',sans-serif;}
+  .btn-fill-nav:hover{background:#333;}
+
+  /* HERO */
+  .hero{padding:72px 40px 60px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto;}
+  .hero-left{}
+  .hero h1{font-family:'Syne',sans-serif;font-size:52px;font-weight:900;color:var(--black);line-height:1.05;letter-spacing:-2px;margin-bottom:20px;}
+  .hero-sub{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:32px;max-width:400px;}
+  .hero-ctas{display:flex;gap:12px;margin-bottom:28px;}
+  .btn-hero-fill{background:var(--black);color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:100px;border:none;cursor:pointer;font-family:'Mulish',sans-serif;}
+  .btn-hero-fill:hover{background:var(--coral);}
+  .btn-hero-outline{background:transparent;color:var(--black);font-size:14px;font-weight:600;padding:13px 24px;border-radius:100px;border:1.5px solid var(--black);cursor:pointer;font-family:'Mulish',sans-serif;}
+  .rating-row{display:flex;align-items:center;gap:8px;}
+  .stars{display:flex;gap:2px;}
+  .star{width:14px;height:14px;background:var(--coral);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+  .rating-text{font-size:12px;color:var(--gray);}
+
+  /* HERO COLLAGE — color lives here, like Gelato */
+  .hero-right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px;align-items:start;}
+  .tile{border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;}
+  .tile.tall{grid-row:span 2;}
+  .tile-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .t-blue{background:var(--tile-blue);height:240px;}
+  .t-amber{background:var(--tile-amber);height:116px;}
+  .t-pink{background:var(--tile-pink);height:116px;}
+  /* product icons inside tiles */
+  .tile-mug{width:80px;height:66px;background:rgba(255,255,255,.7);border-radius:8px 16px 16px 8px;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.1);}
+  .tile-mug::after{content:'';position:absolute;right:-16px;top:14px;width:14px;height:30px;border:3px solid rgba(255,255,255,.7);border-left:none;border-radius:0 10px 10px 0;}
+  .tile-bag{width:68px;height:78px;background:rgba(255,255,255,.7);border-radius:4px 4px 12px 12px;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.1);}
+  .tile-bag::before{content:'';position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:32px;height:14px;border:3px solid rgba(255,255,255,.7);border-bottom:none;border-radius:14px 14px 0 0;}
+  .tile-sock{width:52px;height:72px;background:rgba(255,255,255,.7);border-radius:0 0 18px 18px;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.1);}
+  .tile-sock::before{content:'';position:absolute;top:0;left:0;right:0;height:18px;background:rgba(255,255,255,.9);border-radius:4px 4px 0 0;}
+  .qr-tile{position:absolute;bottom:12px;right:12px;background:var(--black);border-radius:6px;width:32px;height:32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5px;padding:5px;opacity:.85;}
+  .qc{background:#fff;border-radius:1px;}
+  .qc.e{background:var(--black);border:1.5px solid #fff;}
+
+  /* TICKER — subtle, not bold */
+  .ticker{background:var(--offwhite);border-top:1px solid var(--lightgray);border-bottom:1px solid var(--lightgray);padding:14px 0;overflow:hidden;white-space:nowrap;}
+  .ticker-track{display:inline-flex;animation:tick 22s linear infinite;}
+  .t-item{font-size:12px;font-weight:600;color:var(--gray);padding:0 28px;display:flex;align-items:center;gap:10px;letter-spacing:.03em;}
+  .t-sep{width:4px;height:4px;background:var(--coral);border-radius:50%;flex-shrink:0;}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* DIY — only section with dark bg, like Gelato's occasional dark callout */
+  .diy{background:var(--black);padding:64px 40px;}
+  .diy-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 280px 1fr;gap:28px;align-items:center;}
+  .diy-col{display:flex;flex-direction:column;gap:12px;}
+  .diy-feat{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;}
+  .diy-feat-h{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--peach);margin-bottom:4px;letter-spacing:.03em;}
+  .diy-feat-p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.5;}
+  .diy-center{display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .diy-card{background:var(--white);border-radius:20px;overflow:hidden;width:210px;box-shadow:0 8px 32px rgba(0,0,0,.3);}
+  .diy-card-img{height:140px;background:var(--tile-sand);display:flex;align-items:center;justify-content:center;position:relative;}
+  .design-box{width:80px;height:68px;background:var(--white);border:1.5px dashed rgba(0,0,0,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:var(--gray);text-align:center;line-height:1.3;font-family:'Mulish',sans-serif;}
+  .diy-card-body{padding:12px 14px;}
+  .diy-card-n{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--black);}
+  .diy-card-p{font-size:11px;color:var(--coral);font-weight:600;margin-top:3px;}
+  .diy-big{text-align:center;}
+  .diy-big-h{font-family:'Syne',sans-serif;font-size:34px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:-1.5px;line-height:1.0;}
+  .diy-big-h em{display:block;font-style:italic;color:var(--peach);font-size:38px;}
+
+  /* HAPPY — light strip */
+  .happy{background:var(--offwhite);border-bottom:1px solid var(--lightgray);padding:28px 40px;}
+  .happy-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:center;gap:40px;}
+  .h-item{display:flex;align-items:center;gap:10px;}
+  .h-ic{width:36px;height:36px;border-radius:50%;background:var(--white);border:1px solid var(--lightgray);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .h-text{font-size:12px;font-weight:600;color:var(--black);}
+  .h-sub{font-size:11px;color:var(--gray);}
+
+  /* WAVE */
+  .wv{width:100%;overflow:hidden;line-height:0;}
+  .wv svg{display:block;}
+
+  /* PRODUCTS — white, clean, Gelato style */
+  .prods{background:var(--white);padding:64px 40px;}
+  .prods-inner{max-width:1100px;margin:0 auto;}
+  .section-label{font-size:11px;font-weight:700;color:var(--coral);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+  .section-h2{font-family:'Syne',sans-serif;font-size:36px;font-weight:900;color:var(--black);letter-spacing:-1px;margin-bottom:8px;}
+  .section-sub{font-size:14px;color:var(--gray);margin-bottom:36px;max-width:480px;line-height:1.6;}
+  .prod-layout{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:20px;align-items:start;}
+
+  /* product card — Gelato style: no outlines, subtle shadow, color in image tile */
+  .p-card{border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--lightgray);transition:transform .2s,box-shadow .2s;}
+  .p-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08);}
+  .p-tile{height:200px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .p-tile.blue{background:var(--tile-blue);}
+  .p-tile.sand{background:var(--tile-sand);}
+  .p-tile.amber{background:var(--tile-amber);}
+  .p-tile.pink{background:var(--tile-pink);}
+  .p-tile.lilac{background:var(--tile-lilac);}
+  .p-tile.mint{background:var(--tile-mint);}
+  .p-body{padding:16px;}
+  .p-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--black);margin-bottom:4px;}
+  .p-desc{font-size:12px;color:var(--gray);margin-bottom:12px;line-height:1.5;}
+  .p-foot{display:flex;align-items:center;justify-content:space-between;}
+  .p-price{font-size:16px;font-weight:700;color:var(--black);}
+  .p-from{font-size:10px;color:var(--gray);display:block;}
+  .btn-add{background:var(--black);color:#fff;font-size:11px;font-weight:700;padding:8px 16px;border-radius:100px;border:none;cursor:pointer;font-family:'Mulish',sans-serif;transition:background .15s;}
+  .btn-add:hover{background:var(--coral);}
+  /* featured card */
+  .p-featured{border-radius:20px;overflow:hidden;background:var(--white);border:2px solid var(--black);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+  .p-feat-tile{height:240px;display:flex;align-items:center;justify-content:center;background:var(--tile-sand);position:relative;}
+  .p-feat-body{padding:20px;}
+  .p-feat-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:900;color:var(--black);margin-bottom:6px;}
+  .p-feat-desc{font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.5;}
+  .p-feat-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .btn-feat{background:var(--black);color:#fff;font-size:13px;font-weight:700;padding:11px 24px;border-radius:100px;border:none;cursor:pointer;font-family:'Mulish',sans-serif;}
+  .btn-feat:hover{background:var(--coral);}
+  .badge-live{background:var(--sage);color:#1A5C1A;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;display:inline-flex;align-items:center;gap:4px;font-family:'Mulish',sans-serif;}
+  .badge-peach{position:absolute;top:12px;left:12px;background:var(--peach);color:#7A3F00;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;font-family:'Mulish',sans-serif;}
+  .badge-coral{position:absolute;top:12px;left:12px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;font-family:'Mulish',sans-serif;}
+  .sticker{position:absolute;top:14px;right:14px;width:54px;height:54px;background:var(--peach);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:9px;font-weight:900;color:var(--black);text-align:center;line-height:1.2;animation:spin 14s linear infinite;border:2px solid var(--black);}
+  @keyframes spin{from{transform:rotate(-8deg)}to{transform:rotate(352deg)}}
+  .sticker span{display:block;transform:rotate(8deg);}
+
+  /* QUOTE — light, Gelato style */
+  .quote{background:var(--offwhite);padding:64px 40px;border-top:1px solid var(--lightgray);border-bottom:1px solid var(--lightgray);}
+  .quote-inner{max-width:640px;margin:0 auto;text-align:center;}
+  .quote-text{font-size:22px;color:var(--black);line-height:1.5;font-style:italic;font-family:Georgia,serif;margin-bottom:16px;}
+  .quote-author{font-size:12px;color:var(--gray);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+
+  /* COMPARE */
+  .compare{background:var(--white);padding:64px 40px;}
+  .compare-inner{max-width:600px;margin:0 auto;}
+  .ct{border:1px solid var(--lightgray);border-radius:16px;overflow:hidden;}
+  .ct-head{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--black);}
+  .ct-hd{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:#fff;padding:12px 16px;text-align:center;letter-spacing:.05em;}
+  .ct-hd:first-child{text-align:left;}
+  .ct-hd.acc{color:var(--peach);}
+  .ct-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--lightgray);}
+  .ct-row:last-child{border-bottom:none;}
+  .ct-row div{padding:11px 16px;font-size:12px;color:var(--black);text-align:center;border-right:1px solid var(--lightgray);}
+  .ct-row div:first-child{text-align:left;font-weight:600;}
+  .ct-row div:last-child{border-right:none;}
+  .ct-row.alt{background:var(--offwhite);}
+  .wc{background:#FFF8F0;}
+  .tc{color:var(--sage);font-size:15px;font-weight:700;}
+  .xc{color:#C8C0B8;font-size:15px;}
+
+  /* POTM — dark section */
+  .potm{background:var(--black);padding:64px 40px;}
+  .potm-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .potm-tile{background:var(--tile-mint);border-radius:20px;height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .potm-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
+  .potm-title{font-family:'Syne',sans-serif;font-size:30px;font-weight:900;color:#fff;letter-spacing:-1px;text-transform:uppercase;line-height:1.0;margin-bottom:10px;}
+  .potm-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;margin-bottom:20px;}
+  .btn-white{background:#fff;color:var(--black);font-size:13px;font-weight:700;padding:11px 24px;border-radius:100px;border:none;cursor:pointer;font-family:'Mulish',sans-serif;}
+  .btn-white:hover{background:var(--offwhite);}
+  .potm-badge{position:absolute;top:14px;right:14px;background:var(--peach);color:#7A3F00;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;font-family:'Mulish',sans-serif;}
+
+  /* SOCKS */
+  .socks{background:var(--white);padding:64px 40px;border-top:1px solid var(--lightgray);}
+  .socks-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .socks-tag{display:inline-block;background:var(--coral);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;margin-bottom:12px;font-family:'Mulish',sans-serif;}
+  .socks-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:900;color:var(--black);letter-spacing:-1px;line-height:1.0;margin-bottom:12px;text-transform:uppercase;}
+  .socks-desc{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:22px;}
+  .socks-tile{background:var(--tile-lilac);border-radius:50%;width:240px;height:240px;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+
+  /* MORE */
+  .more{background:var(--offwhite);padding:64px 40px;}
+  .more-inner{max-width:1100px;margin:0 auto;}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;}
+  .mc{border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--lightgray);transition:transform .15s,box-shadow .15s;}
+  .mc:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.07);}
+  .mi{height:140px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .mb{padding:12px 14px;}
+  .mn{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--black);}
+  .mp{font-size:11px;color:var(--gray);margin-top:2px;margin-bottom:10px;}
+  .mq{width:100%;background:var(--black);color:#fff;font-size:11px;font-weight:700;padding:9px;border:none;cursor:pointer;letter-spacing:.04em;font-family:'Mulish',sans-serif;transition:background .15s;border-radius:0 0 16px 16px;}
+  .mq:hover{background:var(--coral);}
+
+  /* FOOTER */
+  footer{background:var(--black);padding:48px 40px 32px;}
+  .ft-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px;}
+  .fl{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:#fff;}
+  .fl em{font-style:normal;color:var(--coral);}
+  .ft-tag{font-size:12px;color:rgba(255,255,255,.3);margin-top:5px;}
+  .fc{display:flex;gap:40px;}
+  .fct{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-family:'Syne',sans-serif;}
+  .fc a{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:6px;text-decoration:none;}
+  .fc a:hover{color:var(--coral);}
+  .ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;}
+  .ft-copy{font-size:11px;color:rgba(255,255,255,.2);}
+  .ft-legal{display:flex;gap:16px;}
+  .ft-legal a{font-size:11px;color:rgba(255,255,255,.2);text-decoration:none;}
+
+  /* shapes */
+  .sh-mug{width:60px;height:50px;background:rgba(255,255,255,.75);border-radius:6px 14px 14px 6px;position:relative;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+  .sh-mug::after{content:'';position:absolute;right:-14px;top:10px;width:12px;height:26px;border:3px solid rgba(255,255,255,.75);border-left:none;border-radius:0 8px 8px 0;}
+  .sh-bag{width:50px;height:58px;background:rgba(255,255,255,.75);border-radius:4px 4px 10px 10px;position:relative;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+  .sh-bag::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:26px;height:12px;border:3px solid rgba(255,255,255,.75);border-bottom:none;border-radius:12px 12px 0 0;}
+  .sh-flyer{width:46px;height:58px;background:rgba(255,255,255,.75);border-radius:5px;position:relative;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+  .sh-flyer::after{content:'';position:absolute;top:10px;left:8px;right:8px;height:3px;background:rgba(0,0,0,.15);border-radius:2px;box-shadow:0 8px 0 rgba(0,0,0,.15),0 16px 0 rgba(0,0,0,.1);}
+  .sh-snow{width:54px;height:54px;background:rgba(255,255,255,.75);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(0,0,0,.4);text-align:center;line-height:1.2;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+  .sh-sock{width:38px;height:54px;background:rgba(255,255,255,.75);border-radius:0 0 14px 14px;position:relative;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+  .sh-sock::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;background:rgba(255,255,255,.9);border-radius:4px 4px 0 0;}
+  .sh-design{width:72px;height:62px;background:rgba(255,255,255,.9);border:1.5px dashed rgba(0,0,0,.2);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;color:rgba(0,0,0,.35);text-align:center;line-height:1.3;}
+  .sh-globe{width:50px;height:50px;background:rgba(255,255,255,.75);border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+  .sh-socks-pair{display:flex;gap:10px;align-items:flex-end;}
+  .sh-sock-l{width:40px;height:58px;background:rgba(255,255,255,.8);border-radius:0 0 14px 14px;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+  .sh-sock-l::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;background:var(--coral);border-radius:4px 4px 0 0;opacity:.6;}
+</style>
+
+<!-- ANNOUNCEMENT -->
+<div class="ann">Personalisierte Produkte + bis zu 25% Rabatt <a href="#">Angebot aktivieren →</a></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">we<em>QR</em></div>
+  <div class="nav-links">
+    <a href="#">Produkte</a>
+    <a href="#">DIY gestalten</a>
+    <a href="#">So funktionierts</a>
+    <a href="#">Preise</a>
+    <a href="#">Für Agenturen</a>
+  </div>
+  <div class="nav-btns">
+    <button class="btn-outline-nav">Anmelden</button>
+    <button class="btn-fill-nav">Kostenlos starten</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--white);border-bottom:1px solid var(--lightgray);">
+  <div class="hero">
+    <div class="hero-left">
+      <h1>Dein Merch.<br>Dein QR-Code.</h1>
+      <p class="hero-sub">Personalisierte Produkte für deinen Shop, dein Team oder als Kundengeschenk — jedes mit einem dynamischen QR-Code der zu deinem Angebot führt.</p>
+      <div class="hero-ctas">
+        <button class="btn-hero-fill">Kostenlos gestalten</button>
+        <button class="btn-hero-outline">Produkte entdecken</button>
+      </div>
+      <div class="rating-row">
+        <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <span class="rating-text"><strong>4.8 / 5</strong> · basierend auf 801 Bewertungen</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="tile tall t-blue" style="height:100%;">
+        <div class="sh-mug"></div>
+        <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+      </div>
+      <div class="tile t-amber">
+        <div class="sh-sock"></div>
+        <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+      </div>
+      <div class="tile t-pink">
+        <div class="sh-flyer"></div>
+        <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="t-item"><span class="t-sep"></span>QR Print on Demand</span>
+    <span class="t-item"><span class="t-sep"></span>Kein Neudruck nötig</span>
+    <span class="t-item"><span class="t-sep"></span>48h Lieferung in DE</span>
+    <span class="t-item"><span class="t-sep"></span>Branded Merchandise</span>
+    <span class="t-item"><span class="t-sep"></span>Kein Mindestbestellwert</span>
+    <span class="t-item"><span class="t-sep"></span>Echtzeit-Analytics</span>
+    <span class="t-item"><span class="t-sep"></span>B2B ready</span>
+    <span class="t-item"><span class="t-sep"></span>POP Material</span>
+    <span class="t-item"><span class="t-sep"></span>QR Print on Demand</span>
+    <span class="t-item"><span class="t-sep"></span>Kein Neudruck nötig</span>
+    <span class="t-item"><span class="t-sep"></span>48h Lieferung in DE</span>
+    <span class="t-item"><span class="t-sep"></span>Branded Merchandise</span>
+    <span class="t-item"><span class="t-sep"></span>Kein Mindestbestellwert</span>
+    <span class="t-item"><span class="t-sep"></span>Echtzeit-Analytics</span>
+    <span class="t-item"><span class="t-sep"></span>B2B ready</span>
+    <span class="t-item"><span class="t-sep"></span>POP Material</span>
+  </div>
+</div>
+
+<!-- DIY -->
+<section class="diy">
+  <div class="diy-inner">
+    <div class="diy-col">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">DIY</div>
+      <div class="diy-feat"><div class="diy-feat-h">GESTALTE</div><div class="diy-feat-p">Lade dein Logo hoch und gestalte deinen QR-Code in Minuten</div></div>
+      <div class="diy-feat"><div class="diy-feat-h">PRAKTISCH</div><div class="diy-feat-p">Scannbar mit jedem Smartphone — keine App nötig</div></div>
+      <div class="diy-feat"><div class="diy-feat-h">EINFACH</div><div class="diy-feat-p">Kein Designwissen nötig. Drag & Drop Editor inklusive</div></div>
+    </div>
+    <div class="diy-center">
+      <div class="diy-card">
+        <div class="diy-card-img">
+          <div class="sh-design">YOUR<br>DESIGN<br>HERE</div>
+          <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+        </div>
+        <div class="diy-card-body"><div class="diy-card-n">Custom QR Tasse</div><div class="diy-card-p">ab €4,90</div></div>
+      </div>
+      <div class="diy-big">
+        <div class="diy-big-h">ALLE<br><em>Happy!</em></div>
+      </div>
+    </div>
+    <div class="diy-col">
+      <div class="diy-feat"><div class="diy-feat-h">KOMPLETT</div><div class="diy-feat-p">Produkt + QR + Dashboard — alles in einem Paket</div></div>
+      <div class="diy-feat"><div class="diy-feat-h">SCHNELL GELIEFERT</div><div class="diy-feat-p">48h Lieferung in DE, Österreich und der Schweiz</div></div>
+      <div class="diy-feat"><div class="diy-feat-h">DYNAMISCH</div><div class="diy-feat-p">QR-Ziel jederzeit ändern — ohne Neudruck</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HAPPY -->
+<section class="happy">
+  <div class="happy-inner">
+    <div class="h-item"><div class="h-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="h-text">Premium Qualität</div><div class="h-sub">Profidruck auf allen Produkten</div></div></div>
+    <div class="h-item"><div class="h-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="h-text">48h Lieferung</div><div class="h-sub">In ganz Deutschland</div></div></div>
+    <div class="h-item"><div class="h-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><div class="h-text">Dynamic QR Codes</div><div class="h-sub">Link jederzeit ändern</div></div></div>
+    <div class="h-item"><div class="h-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><div class="h-text">Echtzeit-Analytics</div><div class="h-sub">Jeden Scan tracken</div></div></div>
+    <div class="h-item"><div class="h-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="h-text">Kein Mindestbestellwert</div><div class="h-sub">Von 1 bis 10.000 Stück</div></div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="prods">
+  <div class="prods-inner">
+    <div class="section-label">Unsere Gutschein Goodies</div>
+    <div class="section-h2">Physical trifft Digital</div>
+    <div class="section-sub">Jedes Produkt kommt mit einem dynamischen QR-Code — scan und unlock.</div>
+    <div class="prod-layout">
+      <div class="p-card">
+        <div class="p-tile sand">
+          <div class="sh-sock"></div>
+          <span class="badge-peach">FOTO SOCKEN</span>
+          <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+        </div>
+        <div class="p-body">
+          <div class="p-name">QR Foto Socken</div>
+          <div class="p-desc">Dein Foto auf Socken mit dynamischem QR-Code</div>
+          <div class="p-foot"><div><span class="p-from">ab</span><span class="p-price">€12,90</span></div><button class="btn-add">+ Quick Add</button></div>
+        </div>
+      </div>
+      <div class="p-featured">
+        <div class="p-feat-tile">
+          <div class="sh-design">YOUR<br>DESIGN<br>HERE</div>
+          <div class="sticker"><span>YOUR<br>QR!</span></div>
+          <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+        </div>
+        <div class="p-feat-body">
+          <div class="p-feat-name">Custom QR Emaille-Tasse</div>
+          <div class="p-feat-desc">Dein Design + dynamischer QR-Code — der Link lässt sich jederzeit aktualisieren</div>
+          <div class="p-feat-actions">
+            <button class="btn-feat">In den Warenkorb</button>
+            <span class="badge-live">✓ Sofort lieferbar</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-tile amber">
+          <div class="sh-flyer"></div>
+          <span class="badge-coral">NEU</span>
+          <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+        </div>
+        <div class="p-body">
+          <div class="p-name">QR Gutscheinkarte</div>
+          <div class="p-desc">POP-tauglich, Premium-Druck A5/A6</div>
+          <div class="p-foot"><div><span class="p-from">ab</span><span class="p-price">€0,45</span></div><button class="btn-add">+ Quick Add</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <div class="quote-inner">
+    <div class="quote-text">"Kein Aufwand, maximale Wirkung — QR-Code scannen und der Kunde freut sich über seinen Gutschein."</div>
+    <div class="quote-author">— Markus K., Marketing Lead · Bonn</div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare">
+  <div class="compare-inner">
+    <div class="section-label" style="text-align:center;margin-bottom:20px;">Warum weQR?</div>
+    <div class="ct">
+      <div class="ct-head"><div class="ct-hd">Feature</div><div class="ct-hd acc">weQR</div><div class="ct-hd">Andere</div></div>
+      <div class="ct-row"><div>Dynamische QR-Codes</div><div class="wc"><span class="tc">✓</span></div><div><span class="xc">✗</span></div></div>
+      <div class="ct-row alt"><div>Link jederzeit ändern</div><div class="wc"><span class="tc">✓</span></div><div><span class="xc">✗</span></div></div>
+      <div class="ct-row"><div>Kein Mindestbestellwert</div><div class="wc"><span class="tc">✓</span></div><div><span class="xc">✗</span></div></div>
+      <div class="ct-row alt"><div>Echtzeit-Analytics</div><div class="wc"><span class="tc">✓</span></div><div><span class="xc">✗</span></div></div>
+      <div class="ct-row"><div>48h Lieferung DE</div><div class="wc"><span class="tc">✓</span></div><div style="font-size:11px;color:var(--gray);">teilweise</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POTM -->
+<section class="potm">
+  <div class="potm-inner">
+    <div class="potm-tile">
+      <div class="sh-snow">SCHNEE<br>KUGEL</div>
+      <div class="potm-badge">PRODUKT DES MONATS</div>
+      <div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div>
+    </div>
+    <div>
+      <div class="potm-label">Product of the Month</div>
+      <div class="potm-title">SCHNEEKUGEL.</div>
+      <div class="potm-desc">Personalisierte Schneekugel mit deinem Foto und einem dynamischen QR-Code — das perfekte Geschenk für Kunden und Mitarbeiter.</div>
+      <button class="btn-white">Jetzt konfigurieren →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOCKS -->
+<section class="socks">
+  <div class="socks-inner">
+    <div>
+      <span class="socks-tag">Bestseller</span>
+      <div class="socks-title">DIY FOTO<br>SOCKEN<br>MIT QR-CODE</div>
+      <div class="socks-desc">Druck dein Lieblingsfoto auf ein Paar Socken — inklusive QR-Code der zu deinem Angebot führt. Perfekt für Events, Messen und Kundengeschenke.</div>
+      <button class="btn-hero-fill">Jetzt gestalten →</button>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div class="socks-tile">
+        <div class="sh-socks-pair">
+          <div class="sh-sock-l"></div>
+          <div class="sh-sock-l" style="transform:scaleX(-1);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="more">
+  <div class="more-inner">
+    <div class="section-label">Good Ol' Merch</div>
+    <div class="section-h2">Alle Produkte</div>
+    <div class="more-grid">
+      <div class="mc"><div class="mi" style="background:var(--tile-blue);"><div class="sh-mug"></div><div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div></div><div class="mb"><div class="mn">QR Emaille Tasse</div><div class="mp">ab €4,90</div></div><button class="mq">+ Quick Add</button></div>
+      <div class="mc"><div class="mi" style="background:var(--tile-mint);"><div class="sh-bag"></div><div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div></div><div class="mb"><div class="mn">QR Tote Bag</div><div class="mp">ab €3,50</div></div><button class="mq">+ Quick Add</button></div>
+      <div class="mc"><div class="mi" style="background:var(--tile-amber);"><div class="sh-flyer"></div><div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div></div><div class="mb"><div class="mn">QR Gutscheinkarte</div><div class="mp">ab €0,45</div></div><button class="mq">+ Quick Add</button></div>
+      <div class="mc"><div class="mi" style="background:var(--tile-lilac);"><div class="sh-snow"></div><div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div></div><div class="mb"><div class="mn">QR Schneekugel</div><div class="mp">ab €18,90</div></div><button class="mq">+ Quick Add</button></div>
+      <div class="mc"><div class="mi" style="background:var(--tile-sand);"><div class="sh-sock"></div><div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div></div><div class="mb"><div class="mn">QR Foto Socken</div><div class="mp">ab €12,90</div></div><button class="mq">+ Quick Add</button></div>
+      <div class="mc"><div class="mi" style="background:var(--tile-pink);"><div class="sh-globe"></div><div class="qr-tile"><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc e"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div><div class="qc"></div></div></div><div class="mb"><div class="mn">QR Foto Kissen</div><div class="mp">ab €9,90</div></div><button class="mq">+ Quick Add</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="fl">we<em>QR</em></div>
+      <div class="ft-tag">Physische Produkte. Digitale Erlebnisse.</div>
+    </div>
+    <div class="fc">
+      <div><div class="fct">Produkte</div><a href="#">QR Tassen</a><a href="#">QR Tote Bags</a><a href="#">QR Socken</a><a href="#">Alle Produkte</a></div>
+      <div><div class="fct">Unternehmen</div><a href="#">Über uns</a><a href="#">Preise</a><a href="#">Agenturen</a><a href="#">Kontakt</a></div>
+      <div><div class="fct">Support</div><a href="#">So funktionierts</a><a href="#">FAQ</a><a href="#">Versand</a></div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2026 weQR GmbH · Made in Germany</div>
+    <div class="ft-legal"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a></div>
+  </div>
+</footer>
